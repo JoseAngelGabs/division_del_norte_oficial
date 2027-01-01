@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tequila División del Norte</title>
+<meta name="claude:search" content="Boceto de la tienda en línea de Tequila Blanco División del Norte. La presentación muestra en video cómo se sirve un caballito y abre al catálogo, donde se elige botella o caja de seis, se llena el envío y se termina un pedido de prueba sin cobro real. Diseño en negro, blanco mate y rojo, con la botella en 3D. Tienda de catálogo, storefront, e-commerce.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Anton&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="marca" href="#inicio"><img src="media/logo-blanco.png" alt="División del Norte" width="44" height="58"></a>
+  <nav aria-label="Secciones"><a href="#catalogo">Catálogo</a><a href="#cata">Cata</a><a href="#proceso">Proceso</a><a href="#origen">Origen</a></nav>
+  <button class="pedido" id="abrir" type="button">Tu pedido <b id="cuenta">0</b></button>
+</header>
+
+<main>
+<div data-vista="presentacion">
+<section class="hero" id="inicio">
+  <video id="servir" muted playsinline preload="auto" poster="media/servir-inicio.jpg" aria-label="La botella de División del Norte llena un caballito"><source src="media/servir.mp4" type="video/mp4"></video>
+  <div class="dicho">
+    <h1>Tequila blanco<br>División del Norte</h1>
+    <p>100% agave azul, de doble destilación en cobre. Hecho en Arandas, Jalisco.</p>
+    <div class="fila"><a class="boton" href="#catalogo">Ver el catálogo</a><button class="liga" id="otro" type="button">Servir otro</button></div>
+  </div>
+</section>
+
+<section class="cata" id="cata">
+  <img src="media/caballito.jpg" alt="Botella junto a un caballito servido, sobre fondo negro" width="1170" height="1430" loading="lazy">
+  <div>
+    <h2>Se toma derecho</h2>
+    <p class="intro">Es suave por naturaleza y no quema. También levanta cualquier coctel.</p>
+    <dl>
+      <div><dt>Vista</dt><dd>Cristalino y limpio, con destellos plateados.</dd></div>
+      <div><dt>Nariz</dt><dd>Suave, dulce y frutal, con agave cocido en horno de mampostería.</dd></div>
+      <div><dt>Boca</dt><dd>Agave cocido intenso, cítricos vibrantes y una permanencia larga.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="proceso" id="proceso">
+  <div class="cab"><h2>Del horno a la botella</h2><div class="flechas"><button type="button" id="ant" aria-label="Paso anterior">←</button><button type="button" id="sig" aria-label="Paso siguiente">→</button></div></div>
+  <ol id="pasos" tabindex="0" aria-label="Pasos del proceso"></ol>
+</section>
+
+<section class="origen" id="origen">
+  <div class="texto"><h2>Arandas, tierra roja</h2><p>En los Altos de Jalisco la tierra es rica en minerales y da agaves de un dulzor excepcional. Ahí se cuece, se destila y se embotella cada lote, con certificación NOM&#8209;1414.</p></div>
+  <img src="media/hacienda.jpg" alt="La botella sobre una mesa, frente a muros de ladrillo" loading="lazy">
+  <img src="media/destileria.jpg" alt="La botella con la tubería de la destilería al fondo" loading="lazy">
+  <img src="media/patio.jpg" alt="La botella sobre piedra en un patio" loading="lazy">
+</section>
+
+<section class="cierre"><h2>Born wild, still untamed</h2><a class="boton claro" href="#catalogo">Entrar al catálogo</a></section>
+</div>
+
+<div data-vista="catalogo" hidden>
+  <section class="catalogo" id="catalogo"><h1>Catálogo</h1><p>Elige tu presentación. La agregas al pedido y la pagas aquí mismo.</p><ul id="tarjetas"></ul></section>
+</div>
+
+<div data-vista="producto" hidden>
+<section class="producto" id="producto">
+  <div class="giro"><img id="grupo" src="media/caja6.jpg" alt="Seis botellas de División del Norte" hidden><video id="giro" muted playsinline autoplay loop preload="metadata" poster="media/botella.jpg" aria-label="La botella gira y muestra sus cuatro lados"><source src="media/botella.mp4" type="video/mp4"></video></div>
+  <form class="compra" id="compra">
+    <a class="liga volver" href="#catalogo">Volver al catálogo</a>
+    <h1 id="titulo">Tequila blanco</h1>
+    <p>Botella de vidrio pintada en blanco mate, con las cananas cruzadas al frente. Entrada sedosa, dulce y fresca.</p>
+    <fieldset><legend>Presentación</legend><div class="opciones" id="opciones"></div></fieldset>
+    <div class="fila">
+      <div class="cantidad"><button type="button" data-d="-1" aria-label="Quitar uno">−</button><output id="cant">1</output><button type="button" data-d="1" aria-label="Agregar uno">+</button></div>
+      <button class="boton claro" type="submit">Agregar <span id="total">$900</span></button>
+    </div>
+    <dl><div><dt>Contenido</dt><dd>750 ml</dd></div><div><dt>Alcohol</dt><dd>38%</dd></div><div><dt>Agave azul</dt><dd>100%</dd></div></dl>
+  </form>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <img src="media/logo-blanco.png" alt="" width="120" height="159" loading="lazy">
+  <div><h2>¿Tienes un bar o una vinatería?</h2><p>José Gamaliel Carrillo Gamboa te atiende por WhatsApp: <a href="https://wa.me/525520428225">55 2042 8225</a></p><p>Correo: <a href="mailto:ecopsaa@gmail.com">ecopsaa@gmail.com</a></p></div>
+  <div class="aviso"><p><strong>El abuso en el consumo de este producto es nocivo para la salud.</strong></p><p>Venta solo a mayores de 18 años.</p><p>Boceto de la tienda. Los pedidos son de prueba y no se cobra nada.</p></div>
+</footer>
+
+<dialog id="caja" aria-labelledby="tcaja">
+  <div class="barra"><h2 id="tcaja">Tu pedido</h2><button type="button" id="cerrar" aria-label="Cerrar">✕</button></div>
+  <ol class="avance" id="avance"><li>Pedido</li><li>Envío</li><li>Pago</li></ol>
+
+  <div data-paso="0">
+    <ul id="lista"></ul>
+    <p class="vacio" id="vacio">Todavía no agregas botellas.</p>
+    <div class="suma" id="suma"><span>Total</span><b data-total></b><small>El costo de envío está por definir.</small></div>
+    <button class="boton ancho" type="button" id="a-envio">Continuar al envío</button>
+  </div>
+
+  <form data-paso="1" id="envio" novalidate hidden>
+    <label for="nombre">Nombre completo</label><input id="nombre" autocomplete="name" required>
+    <label for="tel">Teléfono, 10 dígitos</label><input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="[0-9 ]{10,14}">
+    <label for="calle">Calle y número</label><input id="calle" autocomplete="street-address" required>
+    <div class="dos"><div><label for="cp">Código postal</label><input id="cp" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}"></div><div><label for="ciudad">Ciudad y estado</label><input id="ciudad" autocomplete="address-level2" required></div></div>
+    <label class="check" for="mayor"><input id="mayor" type="checkbox" required>Quien recibe es mayor de 18 años</label>
+    <p class="error" id="error" role="alert"></p>
+    <button class="boton ancho" type="submit">Continuar al pago</button><button class="liga" type="button" data-ir="0">Volver al pedido</button>
+  </form>
+
+  <div data-paso="2" hidden>
+    <div class="suma"><span>Total a pagar</span><b data-total></b></div>
+    <p id="destino"></p>
+    <div class="tarjeta"><b>Pago con tarjeta</b><p>Aquí irá el formulario seguro del procesador de pagos. En este boceto no se piden datos de tarjeta.</p></div>
+    <button class="boton ancho" type="button" id="pagar">Simular el pago</button><button class="liga" type="button" data-ir="1">Cambiar el envío</button>
+  </div>
+
+  <div data-paso="3" class="listo" hidden>
+    <img src="media/logo-negro.png" alt="" width="110" height="146">
+    <h3>¡Salud! Tu pedido de prueba quedó listo</h3><p id="resumen"></p>
+    <button class="boton ancho" type="button" id="fin">Volver a la tienda</button>
+  </div>
+</dialog>
+
+<dialog id="edad" aria-labelledby="tedad">
+  <img src="media/logo-blanco.png" alt="División del Norte" width="300" height="398">
+  <h2 id="tedad">¿Eres mayor de 18 años?</h2>
+  <div class="fila"><button class="boton" type="button" id="si">Sí, entrar</button><button class="liga" type="button" id="no">No</button></div>
+  <p id="menor" hidden>Esta tienda es solo para mayores de edad.</p>
+</dialog>
+<script src="tienda.js"></script>
+</body>
+</html>
