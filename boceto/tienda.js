@@ -80,13 +80,19 @@ $('pasos').addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key
 // Videos
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches, servir = () => { $('servir').currentTime = 0; $('servir').play().catch(() => {}); };
 if (quieto) todos('video').forEach(v => { v.autoplay = false; v.pause(); });
+if (quieto) $('servir').poster = 'media/servir.jpg';
 $('otro').addEventListener('click', servir);
 
 // Mayoría de edad
 let mayor = false; try { mayor = localStorage.getItem('ddn-mayor') === '1'; } catch {}
-if (!mayor) $('edad').showModal();
+const entrar = () => { document.body.classList.remove('espera'); if (!quieto) servir(); };
+if (mayor) entrar(); else { document.body.classList.add('espera'); $('edad').showModal(); }
 $('edad').addEventListener('cancel', e => e.preventDefault());
-$('si').addEventListener('click', () => { try { localStorage.setItem('ddn-mayor', '1'); } catch {} $('edad').close(); if (!quieto) servir(); });
+$('si').addEventListener('click', () => {
+  try { localStorage.setItem('ddn-mayor', '1'); } catch {}
+  $('edad').classList.add('sale'); entrar();
+  setTimeout(() => $('edad').close(), quieto ? 0 : 700);
+});
 $('no').addEventListener('click', () => { $('menor').hidden = false; });
 
 // Páginas: presentación, catálogo y producto
